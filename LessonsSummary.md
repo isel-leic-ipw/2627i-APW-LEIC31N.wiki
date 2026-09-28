@@ -1,5 +1,5 @@
 
-# Lesson 01 (_07-09-2026 (G.2.07)_) - Presentation
+# Lesson 01 (_07-09-2026 (E.1.08)_) - Presentation
 
 **Summary**
 
@@ -22,7 +22,7 @@
 
 ---
 
-# Lesson 02 (_09-09-2026 (G.2.07)_) - JavaScript language: Introduction
+# Lesson 02 (_09-09-2026 (E.1.08; G.0.18 LS4)_) - JavaScript language: Introduction
 
 **Summary**
 
@@ -59,7 +59,7 @@
 
 ---
 
-# Lesson 03 (_14-09-2026 (G.2.07)_) - JavaScript objects, arrays and functions
+# Lesson 03 (_14-09-2026 (E.1.08)_) - JavaScript objects, arrays and functions
 
 **Summary**
 
@@ -99,7 +99,7 @@
 
 ---
 
-# Lesson 04 (_16-09-2026 (G.2.07)_) - Higher-order functions and closures
+# Lesson 04 (_16-09-2026 (E.1.08; G.0.18 LS4)_) - Higher-order functions and closures
 
 **Summary**
 
@@ -129,5 +129,53 @@
 - [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20260916_182150UTC-Meeting%20Recording.mp4)
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/4ea7eb3)
 - [Wiki](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki)
+
+---
+
+# Lesson 05 (_21-09-2026 (E.1.08)_) - JavaScript modules and unit testing
+
+**Summary**
+
+- Original JavaScript was designed for small scripts embedded in HTML pages: no notion of **module**, and several script files were effectively one single program sharing a **single global scope**.
+  - Consequences: name collisions between files and third-party code, and global variables silently overwritten.
+- **Copy-paste** as the naive reuse technique and why it does not scale: each copy evolves independently and new versions of the original code must be copied again.
+- Demo (`singlemodule.js`): two "libraries" in one file both define `addAll` - one sums its integer arguments, the other sums the integer property values of an object - and the **last declaration wins**.
+- Module systems in the JavaScript ecosystem:
+  - **CommonJS** (`require`), created by Node.js (Ryan Dahl, 2009) because the language had none; not a standard and not supported by browsers.
+  - **ECMAScript Modules (ESM)**, standardised in **ES6 (2015)**, supported by Node.js and by browsers - the one used in this course.
+  - The Node.js documentation shows both forms (CJS / ESM) for every core module (e.g. `fs`).
+- File extensions: `.mjs` marks an ES module, `.js` a classic script (alternatively, `"type": "module"` in `package.json`); recent Node.js versions already detect ESM syntax in `.js` files.
+- Splitting the example into `module1.mjs`, `module2.mjs` and `app.js`:
+  - Each module has its **own scope**: top-level variables with the same name in different modules do not interfere.
+  - Everything is **private by default**; only symbols marked with `export` (functions, variables, objects) are visible outside.
+  - `import { add, addAll } from './module1.mjs'` imports only the named symbols needed.
+  - Importing two symbols with the same name fails with *"Identifier 'addAll' has already been declared"*; solved with a local **alias**: `import { addAll as addAllObject } from './module2.mjs'`. The alias only renames the symbol in the importing module.
+  - Importing a symbol the module no longer exports fails with *"The requested module does not provide an export named ..."*.
+- **Encapsulation**: in ESM a symbol is either public or private - unlike OO languages (`protected`, package/assembly visibility) - and namespaces/packages in OO languages solve the same name-collision problem.
+- Exported symbols form a **contract**: adding new exports or changing the implementation without changing behaviour is fine; renaming or removing exports breaks clients.
+- **Divide and conquer**: long functions become impossible to change; a function that is hard to name is doing too much and should be split.
+  - Every `if` at least doubles the paths to test; pure, single-path functions are the easiest to test.
+  - Well-designed code is easy to test - hard-to-test code is a sign of bad design.
+- **Unit tests** as the first client of a module; "unit" refers to what is tested (a function, a method, a class), not to the framework used. Test doubles for external dependencies such as databases.
+- **Package management**: `npm` (Node Package Manager) installs packages from the central registry; a **package** can be made of several modules.
+  - `package.json` describes the package: `dependencies`, `devDependencies`, `scripts`.
+  - `node_modules/` holds direct and **transitive** dependencies (25 folders just for `mocha`) and is never committed - `pnpm install` / `npm install` restores it from `package.json`.
+  - **`pnpm`** (`npm install -g pnpm`, the only global install needed) stores each package version once per machine and links it into projects, avoiding duplicated `node_modules`.
+  - `--save-dev` / `-D` adds a **dev dependency** (needed only for development, e.g. test frameworks).
+- Testing with **Mocha**:
+  - Tests live in a `test/` folder by convention and should be organised in several files like any other code.
+  - `describe(name, fn)` groups tests (can be nested); `it(name, fn)` defines a test - functions passed as arguments and called by Mocha.
+  - `"test": "mocha"` script in `package.json`, run with `pnpm test`.
+  - Mocha does not include assertions: Node's built-in `node:assert` (`assert.equal(actual, expected)`) or **Chai**'s BDD style (`expect(addAll(1,2,3,4,5)).to.equal(15)`, chains like `to.be.an('array').that.does.not.include(3)`).
+  - A failed assertion throws and the test report shows expected vs actual values.
+- Expected in the assignments: unit tests covering valid and invalid parameters and **boundary values** (e.g. an empty array or no arguments).
+
+---
+**Resources**
+
+- [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20260921_202551UTC-Meeting%20Recording.mp4)
+- [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/69572a8)
+- [Wiki](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki)
+- [A brief history of ES Modules](https://dev.to/dodson/a-brief-history-of-es-modules-2fld)
 
 ---
