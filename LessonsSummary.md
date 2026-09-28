@@ -1,5 +1,7 @@
 
-# Lesson 01 (_07-09-2026 (E.1.08)_) - Presentation
+# Lesson 01 - Presentation
+
+_07-09-2026 (E.1.08)_
 
 **Summary**
 
@@ -22,7 +24,9 @@
 
 ---
 
-# Lesson 02 (_09-09-2026 (E.1.08; G.0.18 LS4)_) - JavaScript language: Introduction
+# Lesson 02 - JavaScript language: Introduction
+
+_09-09-2026 (E.1.08; G.0.18 LS4)_
 
 **Summary**
 
@@ -59,7 +63,9 @@
 
 ---
 
-# Lesson 03 (_14-09-2026 (E.1.08)_) - JavaScript objects, arrays and functions
+# Lesson 03 - JavaScript objects, arrays and functions
+
+_14-09-2026 (E.1.08)_
 
 **Summary**
 
@@ -99,7 +105,9 @@
 
 ---
 
-# Lesson 04 (_16-09-2026 (E.1.08; G.0.18 LS4)_) - Higher-order functions and closures
+# Lesson 04 - Higher-order functions and closures
+
+_16-09-2026 (E.1.08; G.0.18 LS4)_
 
 **Summary**
 
@@ -132,7 +140,9 @@
 
 ---
 
-# Lesson 05 (_21-09-2026 (E.1.08)_) - JavaScript modules and unit testing
+# Lesson 05 - JavaScript modules and unit testing
+
+_21-09-2026 (E.1.08)_
 
 **Summary**
 
@@ -177,5 +187,45 @@
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/69572a8)
 - [Wiki](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki)
 - [A brief history of ES Modules](https://dev.to/dodson/a-brief-history-of-es-modules-2fld)
+
+---
+
+# Lesson 06 - Asynchronous programming: callbacks and promises
+
+_23-09-2026 (E.1.08; G.0.18 LS4)_
+
+**Summary**
+
+- Introduced the concept of synchronous vs asynchronous processing in the context of modern multi-core CPUs
+- Explained JavaScript's single-threaded execution model and why all I/O operations in Node.js are asynchronous
+- Demonstrated the callback pattern as the original async mechanism in Node.js
+- Introduced Promises as the modern standard for async programming in JavaScript
+- Showed promise chaining with `.then()` and error handling with `.catch()`
+- Demonstrated closures as a tool to preserve context across async operations
+- Previewed `async`/`await` as a future topic
+
+**Topics Covered**
+
+- Why CPU clock speeds have plateaued and manufacturers moved to multi-core architectures
+- Synchronous vs asynchronous processing: definitions, tradeoffs, and real-world analogies
+- JavaScript's single-threaded model: one thread of execution, no blocking operations
+- The event loop: FIFO queue for async operation results, non-interruptible code execution
+- Callback pattern: passing a function to an async operation to be called on completion
+- Node.js filesystem module: sync and callback variants of `readFile`
+- Promises: pending, fulfilled, and rejected states
+- `.then()` chaining: each `.then()` returns a new Promise, enabling sequential async pipelines
+- Promise flattening: when a `.then()` callback returns a Promise, JavaScript unwraps it automatically
+- Closures in async code: using a factory function to capture context at the time an async operation is initiated
+- `fetch()` API: returns a `Promise<Response>`, `.json()` returns a `Promise<Object>`
+- `catch()` for error handling on rejected Promises
+- Practical demo: fetching multiple Chuck Norris API jokes concurrently with indexed context via closures
+- Rule of thumb for lambdas: use only when the function body is a single expression and used in one place only
+
+---
+**Resources**
+
+- [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20260923_181735UTC-Meeting%20Recording.mp4)
+- [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/2e2e2e3)
+- [Wiki](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki)
 
 ---
