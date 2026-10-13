@@ -27,7 +27,6 @@ _07-09-2026 (E.1.08)_
 **Resources**
 
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N)
-- [Wiki](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki)
 
 ---
 
@@ -66,7 +65,6 @@ _09-09-2026 (E.1.08; G.0.18 LS4)_
 
 - [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20260909_182538UTC-Meeting%20Recording.mp4)
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/4d1b974)
-- [Wiki](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki)
 
 ---
 
@@ -108,7 +106,6 @@ _14-09-2026 (E.1.08)_
 
 - [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20260914_202335UTC-Meeting%20Recording.mp4)
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/26d3bb2)
-- [Wiki](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki)
 
 ---
 
@@ -143,7 +140,6 @@ _16-09-2026 (E.1.08; G.0.18 LS4)_
 
 - [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20260916_182150UTC-Meeting%20Recording.mp4)
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/4ea7eb3)
-- [Wiki](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki)
 
 ---
 
@@ -192,7 +188,6 @@ _21-09-2026 (E.1.08)_
 
 - [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20260921_202551UTC-Meeting%20Recording.mp4)
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/69572a8)
-- [Wiki](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki)
 - [A brief history of ES Modules](https://dev.to/dodson/a-brief-history-of-es-modules-2fld)
 
 ---
@@ -233,7 +228,6 @@ _23-09-2026 (E.1.08; G.0.18 LS4)_
 
 - [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20260923_181735UTC-Meeting%20Recording.mp4)
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/2e2e2e3)
-- [Wiki](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki)
 
 ---
 
@@ -272,6 +266,5 @@ _07-10-2026 (E.1.08; G.0.18 LS4)_
 
 - [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261007_181817UTC-Meeting%20Recording.mp4)
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/c6853fa)
-- [Wiki](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki)
 
 ---
