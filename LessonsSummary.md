@@ -1,3 +1,10 @@
+- [Lesson 01 - Presentation](#lesson-01---presentation)
+- [Lesson 02 - JavaScript language: Introduction](#lesson-02---javascript-language-introduction)
+- [Lesson 03 - JavaScript objects, arrays and functions](#lesson-03---javascript-objects-arrays-and-functions)
+- [Lesson 04 - Higher-order functions and closures](#lesson-04---higher-order-functions-and-closures)
+- [Lesson 05 - JavaScript modules and unit testing](#lesson-05---javascript-modules-and-unit-testing)
+- [Lesson 06 - Asynchronous programming: callbacks and promises](#lesson-06---asynchronous-programming-callbacks-and-promises)
+- [Lesson 09 - HTTP, fetch and caching API responses](#lesson-09---http-fetch-and-caching-api-responses)
 
 # Lesson 01 - Presentation
 
@@ -226,6 +233,45 @@ _23-09-2026 (E.1.08; G.0.18 LS4)_
 
 - [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20260923_181735UTC-Meeting%20Recording.mp4)
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/2e2e2e3)
+- [Wiki](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki)
+
+---
+
+# Lesson 09 - HTTP, fetch and caching API responses
+
+_07-10-2026 (E.1.08; G.0.18 LS4)_
+
+**Summary**
+
+- Reviewed Promises and the native `fetch` function in Node.js for making HTTP requests
+- Introduced HTTP as a protocol for transferring content (HTML, JSON, images, CSS, JS, etc.)
+- Demonstrated the RAWG Games API: obtaining an API key, listing games, filtering with query string parameters (`page`, `page_size`), and fetching individual game details
+- Built a custom `myFetch` wrapper module to intercept and cache API responses in memory
+- Extended the cache to persist data to a JSON file using `fs` module (`readFile`, `writeFile`, `existsSync`)
+- Discussed `Promise.resolve()` and `Promise.reject()` for wrapping already-resolved values
+- Introduced the concept of mocking/caching external APIs during development to avoid hitting rate limits
+
+**Topics Covered**
+
+- HTTP protocol basics: requests, responses, URIs, content types
+- Browser Developer Tools: Network tab, observing HTTP requests (a single page load triggered 89 requests)
+- JSON format: definition, role as a data transfer format, `JSON.parse()` and `JSON.stringify()`
+- `fetch` API: returns a `Promise<Response>`, `response.json()` also returns a Promise
+- Promise chaining with `.then()`, returning promises through chains
+- RAWG Games API: endpoint `/games`, query string parameters, pagination, game detail endpoint `/games/{id}`
+- Building a `myFetch` module as a Decorator/Interceptor pattern over native `fetch`
+- In-memory cache using a plain JavaScript object as a key-value map (URL as key)
+- `Promise.resolve(value)` to wrap a cached object back into a Promise
+- File system persistence: `fs.readFile`, `fs.writeFile`, `fs.existsSync` (sync only for startup/shutdown)
+- Top-level `await` in ES modules for initializing the cache before the module is used
+- Rate limiting problem: a student exhausted daily API quota and had to wait 24 hours, motivating the caching solution
+- Pending-promise cache as a solution to duplicate concurrent requests for the same resource
+
+---
+**Resources**
+
+- [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261007_181817UTC-Meeting%20Recording.mp4)
+- [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/c6853fa)
 - [Wiki](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki)
 
 ---
