@@ -6,6 +6,7 @@
 - [Lesson 06 - Asynchronous programming: callbacks and promises](#lesson-06---asynchronous-programming-callbacks-and-promises)
 - [Lesson 09 - HTTP, fetch and caching API responses](#lesson-09---http-fetch-and-caching-api-responses)
 - [Lesson 10 - async/await and Promise combinators](#lesson-10---asyncawait-and-promise-combinators)
+- [Lesson 11 - Web architecture and HTTP](#lesson-11---web-architecture-and-http)
 
 # Lesson 01 - Presentation
 
@@ -310,5 +311,77 @@ _12-10-2026 (E.1.08)_
 
 - [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261012_201532UTC-Meeting%20Recording.mp4)
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/fbd3ca9)
+
+---
+
+# Lesson 11 - Web architecture and HTTP
+
+_14-10-2026 (E.1.08; G.0.18 LS4)_
+
+**Summary**
+
+- Lesson 11 of IPW, focused on the fundamentals of the web architecture and HTTP
+- Covered the TCP/IP stack, its layers, and where HTTP fits as an application-layer protocol
+- Introduced the W3C, its history, and the Architecture of the World Wide Web document
+- Explained the three pillars of the web: Identification (URIs), Interaction (HTTP), and Data Formats
+- Detailed URI structure, the difference between URLs and URNs, and the importance of stable URIs
+- Covered HTTP methods (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`) and their semantics
+- Explained the stateless nature of HTTP and how cookies/tokens compensate for it
+- Introduced the concepts of safe and idempotent methods, and their practical importance in networked applications
+- Briefly mentioned Roy Thomas Fielding and the origin of REST principles
+
+**Topics Covered**
+
+- TCP/IP stack: a suite of protocols supporting the internet, named after two of its protocols (TCP and IP)
+  - Layers: physical/link, internet (IP), transport (TCP, UDP), application (HTTP, etc.)
+  - IPv4: 32-bit addresses (2^32 total); IPv6: 128-bit addresses (2^128 total), introduced due to IPv4 exhaustion
+- HTTP as an application-layer protocol
+  - Stateless: the server retains no memory of past interactions
+  - Statelessness chosen for scalability, simplicity, performance, and fault tolerance
+  - Cookies and tokens used to maintain session state at the application level
+- W3C (World Wide Web Consortium)
+  - Founded in 1994 by Tim Berners-Lee, three years after the first web implementation (1991)
+  - Defines standards for web technologies
+  - Published "Architecture of the World Wide Web" (2004)
+- Three pillars of the web (per W3C Architecture document)
+  - Identification: resources identified by URIs (Uniform Resource Identifiers)
+  - Interaction: HTTP as the communication protocol between client and server
+  - Data Formats: representations returned by the server (HTML, JSON, XML, images, etc.)
+- URIs, URLs, and URNs
+  - URI: generic identifier for a resource; two subsets are URL and URN
+  - URL (Uniform Resource Locator): identifies a resource by its location; all URLs are URIs
+  - URN (Uniform Resource Name): identifies a resource by name, without specifying location
+    - Examples: ISBN numbers, email addresses, phone numbers
+  - URL structure: scheme + `://` + host/domain + optional port + path + optional query string + optional fragment
+  - Default ports: HTTP = 80, HTTPS = 443
+  - "Cool URIs don't change": URIs should be stable; servers should respond with 301/308 if a resource moves
+  - URIs should never contain mutable resource data (e.g., use opaque IDs or GUIDs, not names)
+- Resource vs. Representation
+  - A resource is an abstract conceptual entity identified by a URI
+  - The server returns a representation of the resource (JSON, HTML, etc.), not the resource itself
+- HTTP Methods and their semantics
+  - `GET`: retrieve a representation; must not alter server state; safe and idempotent
+  - `DELETE`: remove the resource; idempotent; the URI must never be reused for a different resource
+  - `PUT`: fully replace a resource at a known URI; idempotent; can also create if URI is deterministic
+  - `PATCH`: partial update of a resource; not idempotent by default
+  - `POST`: submit data to a parent resource to create a new child; not idempotent; server returns the new resource URI
+- Safe vs. idempotent methods
+  - Safe: execution is read-only, no server-side state changes; only `GET` (and `HEAD`, `OPTIONS`) qualify
+  - Idempotent: repeating the same request N times produces the same server state as doing it once
+    - `GET`, `PUT`, `DELETE` are idempotent; `POST` is not
+  - Practical importance: in unreliable networks, clients can safely retry idempotent requests automatically
+    - If a response is not received, it is unknown whether the request or the response was lost
+    - For idempotent methods, retrying is safe; for `POST`, retrying risks creating duplicate resources
+- Roy Thomas Fielding and REST
+  - Co-author of the HTTP/1.1 specification (published 1999)
+  - REST principles defined in Chapter 5 of his doctoral thesis (approximately 2000)
+  - REST formalised architectural constraints already implicit in HTTP that the industry was not following
+
+---
+**Resources**
+
+- [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261014_183518UTC-Meeting%20Recording.mp4)
+- [Gemini session](https://share.gemini.google/M6tGSkNQqMyM)
+- [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N)
 
 ---
