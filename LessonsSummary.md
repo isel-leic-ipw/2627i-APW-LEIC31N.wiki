@@ -5,6 +5,7 @@
 - [Lesson 05 - JavaScript modules and unit testing](#lesson-05---javascript-modules-and-unit-testing)
 - [Lesson 06 - Asynchronous programming: callbacks and promises](#lesson-06---asynchronous-programming-callbacks-and-promises)
 - [Lesson 09 - HTTP, fetch and caching API responses](#lesson-09---http-fetch-and-caching-api-responses)
+- [Lesson 10 - async/await and Promise combinators](#lesson-10---asyncawait-and-promise-combinators)
 
 # Lesson 01 - Presentation
 
@@ -266,5 +267,48 @@ _07-10-2026 (E.1.08; G.0.18 LS4)_
 
 - [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261007_181817UTC-Meeting%20Recording.mp4)
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/c6853fa)
+
+---
+
+# Lesson 10 - async/await and Promise combinators
+
+_12-10-2026 (E.1.08)_
+
+**Summary**
+
+- Reviewed the caching implementation built in the previous lesson, using two caches: one for resolved objects and one for pending requests.
+- Introduced `async`/`await` as syntactic sugar over Promises, demonstrating how to rewrite Promise chains using the alternative syntax.
+- Warned about the pitfalls of `async`/`await`, particularly the risk of serializing asynchronous operations unintentionally.
+- Covered `Promise.all` and `Promise.any` as cases where direct Promise API usage is necessary.
+- Demonstrated how to wrap a callback-based API (`setTimeout`) into a Promise by manually constructing one with `new Promise(resolve, reject)`.
+- Introduced HTTP fundamentals: the request/response model, message format, HTTP methods, status code series, and a brief history of the web and HTTP.
+
+**Topics Covered**
+
+- Caching strategy: resolved objects cache + pending requests cache to avoid duplicate network calls
+- `async`/`await` syntax: rewriting `.then()`/`.catch()` chains in a more readable style
+- `async` functions always return a Promise, even when returning a plain value
+- Risk of unintentional serialization when using `await` sequentially on independent async operations
+- `Promise.all(arrayOfPromises)`: resolves with an array of results when all promises resolve
+- `Promise.any(arrayOfPromises)`: resolves with the result of the first promise to resolve
+- Cases where `async`/`await` cannot replace the Promise API directly (e.g., launching concurrent operations)
+- Manually creating a Promise with `new Promise((resolve, reject) => ...)` for callback-based APIs
+- Wrapping `setTimeout` into a `delay(ms)` function that returns a Promise
+- ES module exports: named exports vs. default export, and how to import each
+- HTTP as an application-layer protocol over TCP; HTTPS adds TLS for encryption
+- HTTP request format: method, URI, HTTP version, headers, blank line, optional body
+- HTTP response format: version, status code, reason string, headers, blank line, body
+- HTTP methods: `GET`, `POST`, `PUT`, `DELETE` and their semantic meanings
+- Status code series: 2xx success, 3xx redirection, 4xx client error, 5xx server error
+- Common codes: 200 OK, 201 Created, 404 Not Found, 500 Internal Server Error
+- Brief history: ARPANET, Tim Berners-Lee at CERN, HTML, HTTP, and the web browser
+- Distinction between the internet (network infrastructure) and the web (information system on top)
+- Next session: building an HTTP API for the course application based on HTTP principles
+
+---
+**Resources**
+
+- [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261012_201532UTC-Meeting%20Recording.mp4)
+- [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/fbd3ca9)
 
 ---
