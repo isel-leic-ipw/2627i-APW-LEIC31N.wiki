@@ -7,6 +7,7 @@
 - [Lesson 09 - HTTP, fetch and caching API responses](#lesson-09---http-fetch-and-caching-api-responses)
 - [Lesson 10 - async/await and Promise combinators](#lesson-10---asyncawait-and-promise-combinators)
 - [Lesson 11 - Web architecture and HTTP](#lesson-11---web-architecture-and-http)
+- [Lesson 12 - Designing a Web API: OpenAPI and Express](#lesson-12---designing-a-web-api-openapi-and-express)
 
 # Lesson 01 - Presentation
 
@@ -383,5 +384,68 @@ _14-10-2026 (E.1.08; G.0.18 LS4)_
 - [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261014_183518UTC-Meeting%20Recording.mp4)
 - [Gemini session](https://share.gemini.google/M6tGSkNQqMyM)
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N)
+
+---
+
+# Lesson 12 - Designing a Web API: OpenAPI and Express
+
+_19-10-2026 (E.1.08)_
+
+**Summary**
+
+- Introduction to Web APIs: resources, URIs, and HTTP methods
+- Defining API resources and operations for a Shopping List application
+- Introduction to OpenAPI specification and its relation to Swagger
+- Practical setup of a Node.js project using the Express framework
+- Registering routes in Express corresponding to the defined API resources
+
+**Topics Covered**
+
+- Web API fundamentals
+  - Resources identified by URIs
+  - HTTP methods (`GET`, `POST`, `PUT`, `DELETE`) map to operations on resources
+  - Three pillars of the web: identification (URI), interaction (HTTP), format (JSON)
+- Resource design for the Shopping List API
+  - Three resource types: lists (`/lists`), a single list (`/lists/:listId`), list items (`/lists/:listId/items`), a single item (`/lists/:listId/items/:itemId`), and a toggle resource (`/lists/:listId/items/:itemId/toggle`)
+  - Subjects in functional requirements map to resources; verbs map to operations
+  - Some resources are implicit (e.g., "items of a list" as a container resource)
+- HTTP method semantics
+  - `POST` to a container resource creates a new child resource
+  - `PUT` replaces a resource in full; requires knowing the URI beforehand
+  - `DELETE` on a container would delete the container, not its children
+  - Toggle state change uses `POST` because no prior state knowledge is needed
+- OpenAPI specification
+  - Originally the Swagger Specification, donated to the Linux Foundation in 2015, now the OpenAPI standard
+  - Describes resources, valid operations, request bodies, and response schemas
+  - Supported in YAML and JSON; YAML preferred for readability
+  - Enables auto-generated documentation, client code generation, and API mocking
+  - First deliverable when building or consuming any Web API
+- Express framework setup
+  - `pnpm init` creates `package.json`
+  - Express wraps the built-in Node.js `http` module with higher-level routing
+  - Use ES Modules (`import`) instead of CommonJS (`require`)
+  - `app.get(path, handler)`, `app.post(...)`, `app.put(...)`, `app.delete(...)` register routes
+  - Express uses colon syntax for path parameters (e.g., `:listId`)
+  - Unregistered paths automatically return 404
+- API operations defined (9 total)
+  - `GET /lists`: retrieve all lists
+  - `POST /lists`: create a list
+  - `GET /lists/:listId`: retrieve a single list
+  - `PUT /lists/:listId`: update a list
+  - `DELETE /lists/:listId`: delete a list
+  - `POST /lists/:listId/items`: add an item to a list
+  - `DELETE /lists/:listId/items/:itemId`: remove an item
+  - `POST /lists/:listId/items/:itemId/toggle`: toggle item purchased state
+- Next steps
+  - Implement the handler functions registered today
+  - Second assignment (group project) releasing this week; builds on these concepts
+
+---
+**Resources**
+
+- [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261019_202115UTC-Meeting%20Recording.mp4)
+- [Gemini session](https://gemini.google.com/app/90ed3765b98102fe)
+- [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/0370258)
+- [Shopping List App](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/57d5b9d)
 
 ---
