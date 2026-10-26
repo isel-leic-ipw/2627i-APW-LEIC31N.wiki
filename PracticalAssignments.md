@@ -9,9 +9,10 @@
 
 ---
 
-## [Assignment 2]()
+## [Assignment 2](APW_IP-2627-1-A2)
 
-- **Due date**: TBD.
+- **GitHub Classroom**: [Accept the assignment](https://classroom50.org/isel-leic-ipw/apw-2026-31n/assignments/gamer/accept).
+- **Due date**: 23/11/2026-23h59.
 
 ---
 
