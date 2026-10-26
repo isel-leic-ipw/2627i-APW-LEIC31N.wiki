@@ -8,6 +8,7 @@
 - [Lesson 10 - async/await and Promise combinators](#lesson-10---asyncawait-and-promise-combinators)
 - [Lesson 11 - Web architecture and HTTP](#lesson-11---web-architecture-and-http)
 - [Lesson 12 - Designing a Web API: OpenAPI and Express](#lesson-12---designing-a-web-api-openapi-and-express)
+- [Lesson 13 - Express: routes, request/response and middlewares](#lesson-13---express-routes-requestresponse-and-middlewares)
 
 # Lesson 01 - Presentation
 
@@ -447,5 +448,51 @@ _19-10-2026 (E.1.08)_
 - [Gemini session](https://gemini.google.com/app/90ed3765b98102fe)
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/0370258)
 - [Shopping List App](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/57d5b9d)
+
+---
+
+# Lesson 13 - Express: routes, request/response and middlewares
+
+_21-10-2026 (E.1.08; G.0.18 LS4)_
+
+**Summary**
+
+- Introduced Express.js as a high-level framework built on top of Node's native HTTP module
+- Explained what defines a web application (HTTP protocol, URI identification, media types)
+- Covered Express routing: combining HTTP method and path pattern to register handler functions
+- Demonstrated the request/response cycle and the obligation to always send a response
+- Introduced middlewares: what they are, how they chain, and how to register them globally or per route
+- Configured the built-in `express.json()` middleware to parse JSON request bodies
+- Accessed request data from body, path parameters, and query string
+- Introduced `nodemon` for automatic server restarts during development
+- Introduced the REST Client VS Code plugin as a lightweight alternative to Postman/Bruno
+- Refactored code by separating route handlers into a dedicated `api.js` module
+
+**Topics Covered**
+
+- Definition of a web application: uses HTTP, URI-based resource identification, and media types
+- Node's native `http` module as the foundation for both HTTP client and server roles
+- Express as a server-side framework; `fetch` as the native HTTP client function
+- Framework vs. library: inversion of control, Express owns the main flow after `listen()`
+- Express routing: `app.get()`, `app.post()`, `app.put()`, `app.delete()` with path patterns
+- Variable path segments (e.g. `/lists/:listId`) and accessing them via `request.params`
+- Accessing query string parameters via `request.query`
+- Accessing request headers via `request.get('header-name')`
+- Accessing the request body via `request.body` after configuring `express.json()`
+- Middleware concept: functions receiving `(req, res, next)`, must call `next()` or send a response
+- `app.use()` for global middleware registration; middleware order matters
+- Built-in middlewares: `express.json()` (JSON bodies) and `express.urlencoded()` (HTML form bodies)
+- Third-party middlewares for other formats (e.g. `cookie-parser`)
+- `nodemon`: monitors files and restarts the server automatically on changes
+- REST Client VS Code plugin: sends raw HTTP requests from `.http` files, shareable with the team
+- Bruno as an alternative to Postman: each request stored as an individual file, Git-friendly
+- API skeleton with 5 resources and 8 routes, all handlers returning placeholder responses
+- Code organisation: extracting route handlers into `api.js`, keeping `server.js` focused on setup
+
+---
+**Resources**
+
+- [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261021_181457UTC-Meeting%20Recording.mp4)
+- [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/966cab7)
 
 ---
