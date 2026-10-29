@@ -9,6 +9,7 @@
 - [Lesson 11 - Web architecture and HTTP](#lesson-11---web-architecture-and-http)
 - [Lesson 12 - Designing a Web API: OpenAPI and Express](#lesson-12---designing-a-web-api-openapi-and-express)
 - [Lesson 13 - Express: routes, request/response and middlewares](#lesson-13---express-routes-requestresponse-and-middlewares)
+- [Lesson 14 - Assignment 2, application modules and dependency injection](#lesson-14---assignment-2-application-modules-and-dependency-injection)
 
 # Lesson 01 - Presentation
 
@@ -494,5 +495,61 @@ _21-10-2026 (E.1.08; G.0.18 LS4)_
 
 - [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261021_181457UTC-Meeting%20Recording.mp4)
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/966cab7)
+
+---
+
+# Lesson 14 - Assignment 2, application modules and dependency injection
+
+_26-10-2026 (E.1.08)_
+
+**Summary**
+
+- Lesson 14 of APW covered the second assignment (Games API / My Entertainment Registry), dependency injection, and module structure for Node.js/Express applications.
+- The assignment requires building a REST API using Node.js, Express, and the RAWG Video Games Database API, with data managed in memory for this first phase.
+- The instructor demonstrated how to structure the application into distinct modules (server, web API, services, data) and explained why HTTP concerns must stay out of the services layer.
+- Dependency injection was introduced as a technique to decouple modules, using closures to export a factory function instead of exporting functions directly.
+
+**Topics Covered**
+
+- Assignment overview: Games API with RAWG API integration
+  - Endpoints: list games, get game details, create/edit/delete lists, add/remove games from lists
+  - Constraints: max 10 games per list, no duplicate games per list, lists tied to authenticated user
+  - Deliverables: OpenAPI spec, HTTP request file, Node.js/Express server
+  - API keys must not be committed to Git; use `.gitignore` and environment/config files
+  - Use `fetch` only for external HTTP requests, no additional HTTP libraries
+- Application module structure
+  - `server.js`: registers routes, starts the server
+  - `gamer-web-api.js`: handles HTTP request/response, calls services
+  - `game-service.js`: all business logic, no HTTP knowledge allowed
+  - `raw-games-data.js`: calls RAWG external API
+  - `gamer-data-mem.js`: in-memory data store (phase 1), replaced by DB in phase 2
+- REST API design process recommended before coding
+  - Identify resources and map valid operations to each
+  - Generate OpenAPI spec from that mapping
+  - Use Problem Details (RFC 9457) for structured error responses
+- Dependency injection via closures
+  - Problem: hardcoded `import` creates tight coupling between modules
+  - Solution: each module exports a single factory function that receives its dependencies as parameters
+  - Factory function uses closure so inner functions capture the injected dependency
+  - The `server.js` (or a dedicated dependency manager module) is responsible for wiring all modules together
+  - Enables easy swapping of implementations (e.g., in-memory vs. database vs. mock for testing)
+- In-memory data store implementation sketch
+  - Global `lists` object keyed by `userId`, each value an array of list objects
+  - Auto-incrementing `nextId` managed by the data module
+  - `createList(userId, name, description)`: creates object, assigns ID, pushes to user array, returns resolved promise
+  - `getList(userId, listId)`: uses `Array.find`, returns resolved promise
+  - All functions return promises even in memory implementation, to match async interface
+- User identification: to be covered next class
+  - Will use the `Authorization` header with a token to identify the current user
+- Recommended implementation approach
+  - Start from requirements, identify resources and operations
+  - Implement one endpoint at a time end-to-end (API handler, service function, data function)
+  - Avoids long periods with nothing working; yields incremental, testable results
+
+---
+**Resources**
+
+- [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261026_210959UTC-Meeting%20Recording.mp4)
+- [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/1c92f43)
 
 ---
