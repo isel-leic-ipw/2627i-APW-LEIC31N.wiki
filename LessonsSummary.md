@@ -10,6 +10,7 @@
 - [Lesson 12 - Designing a Web API: OpenAPI and Express](#lesson-12---designing-a-web-api-openapi-and-express)
 - [Lesson 13 - Express: routes, request/response and middlewares](#lesson-13---express-routes-requestresponse-and-middlewares)
 - [Lesson 14 - Assignment 2, application modules and dependency injection](#lesson-14---assignment-2-application-modules-and-dependency-injection)
+- [Lesson 15 - API authentication: Bearer tokens and middleware](#lesson-15---api-authentication-bearer-tokens-and-middleware)
 
 # Lesson 01 - Presentation
 
@@ -551,5 +552,62 @@ _26-10-2026 (E.1.08)_
 
 - [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261026_210959UTC-Meeting%20Recording.mp4)
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/1c92f43)
+
+---
+
+# Lesson 15 - API authentication: Bearer tokens and middleware
+
+_28-10-2026 (E.1.08; G.0.18 LS4)_
+
+**Summary**
+
+- Covered HTTP authentication mechanisms for REST APIs, focusing on Bearer Token auth
+- Explained why APIs must be stateless and how clients must send identity on every request
+- Introduced Base64 encoding and why it is used in Basic Authentication
+- Walked through OpenAPI spec updates to add security definitions and a new `/users` endpoint
+- Refactored project structure into `web/`, `services/`, and `data/` layers
+- Implemented `createUser` endpoint that generates a GUID token via `crypto.randomUUID()`
+- Designed an authentication middleware that extracts and validates the Bearer token, then attaches user info to `request.user`
+- Discussed HTTP status codes relevant to auth: 401 (unauthenticated), 403 (forbidden), 409 (conflict), 201 (created)
+
+**Topics Covered**
+
+- Stateless HTTP and the need for clients to send identity on every request
+- Authentication options for APIs:
+  - Basic Auth: `Authorization: Basic <base64(username:password)>`
+  - Bearer Token: `Authorization: Bearer <token>`
+  - API Keys, OAuth, OpenID (overview only)
+- Base64 encoding: not encryption, just a safe character-set convention (A-Z, a-z, 0-9, +, /, =)
+- ASCII vs Unicode: 7-bit (128 chars) vs Unicode code space up to `U+10FFFF` (~1.1M code points; 16-bit code units in UTF-16)
+- Bearer token flow:
+  - Client calls `POST /users` with a username, receives a GUID token
+  - All subsequent requests send `Authorization: Bearer <token>`
+- `crypto.randomUUID()` for generating GUIDs as tokens
+- OpenAPI spec changes:
+  - Global security: `bearerAuth` applied to all endpoints
+  - New `/users` path with `POST` operation, `UserInput` and `UserResult` schemas
+  - Endpoints not requiring auth: `POST /users`, get game details
+- Project folder refactor:
+  - `web/` for HTTP handlers (shopping list and users Web API)
+  - `services/` for business logic
+  - `data/` for data access
+  - `docs/` for OpenAPI spec
+- Authentication middleware (`tokenValidator`):
+  - Checks for `Authorization` header
+  - Validates `Bearer` prefix and extracts token
+  - Calls `getUserIdFromToken` in data layer to resolve user
+  - Attaches result to `request.user` so all downstream handlers can access the user ID
+- Registering middleware with `app.use('/lists', tokenValidator)` to scope it to protected routes
+- HTTP status codes recap: 200, 201, 202, 301, 302, 400, 401, 403, 404, 500, 502, 503
+- 502 Bad Gateway: use when your API fails because a third-party API (e.g., RAWG) is unavailable
+- OTP and OAuth/OpenID as future authentication phases
+- Code naming convention: always use English for variable names, function names, and comments
+
+---
+**Resources**
+
+- [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261028_191817UTC-Meeting%20Recording.mp4)
+- [Gemini session](https://gemini.google.com/app/936cfd416fa98e1c)
+- [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/4fa3809)
 
 ---
