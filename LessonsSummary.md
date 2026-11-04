@@ -11,6 +11,7 @@
 - [Lesson 13 - Express: routes, request/response and middlewares](#lesson-13---express-routes-requestresponse-and-middlewares)
 - [Lesson 14 - Assignment 2, application modules and dependency injection](#lesson-14---assignment-2-application-modules-and-dependency-injection)
 - [Lesson 15 - API authentication: Bearer tokens and middleware](#lesson-15---api-authentication-bearer-tokens-and-middleware)
+- [Lesson 16 - Practical class: support for Assignment 2](#lesson-16---practical-class-support-for-assignment-2)
 
 # Lesson 01 - Presentation
 
@@ -609,5 +610,20 @@ _28-10-2026 (E.1.08; G.0.18 LS4)_
 - [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261028_191817UTC-Meeting%20Recording.mp4)
 - [Gemini session](https://gemini.google.com/app/936cfd416fa98e1c)
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/4fa3809)
+
+---
+
+# Lesson 16 - Practical class: support for Assignment 2
+
+_02-11-2026 (E.1.08)_
+
+**Summary**
+
+- Practical class dedicated to supporting the development of the second practical assignment
+
+---
+**Resources**
+
+- [Assignment 2](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki/APW_IP-2627-1-A2)
 
 ---
