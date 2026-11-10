@@ -12,6 +12,8 @@
 - [Lesson 14 - Assignment 2, application modules and dependency injection](#lesson-14---assignment-2-application-modules-and-dependency-injection)
 - [Lesson 15 - API authentication: Bearer tokens and middleware](#lesson-15---api-authentication-bearer-tokens-and-middleware)
 - [Lesson 16 - Practical class: support for Assignment 2](#lesson-16---practical-class-support-for-assignment-2)
+- [Lesson 17 - Error handling: application errors and HTTP errors](#lesson-17---error-handling-application-errors-and-http-errors)
+- [Lesson 18 - Express Router and module refactoring](#lesson-18---express-router-and-module-refactoring)
 
 # Lesson 01 - Presentation
 
@@ -625,5 +627,96 @@ _02-11-2026 (E.1.08)_
 **Resources**
 
 - [Assignment 2](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki/APW_IP-2627-1-A2)
+
+---
+
+# Lesson 17 - Error handling: application errors and HTTP errors
+
+_04-11-2026 (E.1.08; G.0.18 LS4)_
+
+**Summary**
+
+- Lesson 17 focused on error handling in a layered web API architecture
+- Covered the separation between application-level errors and HTTP errors
+- Introduced the concept of two error modules: one for application errors, one for HTTP error mapping
+- Demonstrated how to implement an Express error-handling middleware to centralize error responses
+- Emphasized the importance of keeping internal and external representations separate
+
+**Topics Covered**
+
+- Error handling motivation
+  - Errors can originate from infrastructure, application logic, data, or authorization
+  - Services must validate all inputs because they cannot assume who calls them
+- Application errors module (`errors.js`)
+  - Defines all application-level error types as named properties
+  - Each property is a function receiving parameters (e.g., name, message) and returning an error object
+  - Error objects carry an internal code and a message, no HTTP-specific fields
+  - Using functions instead of plain objects allows customizing the message per throw site
+  - All errors centralized in one module regardless of whether they originate in services or data layer
+- HTTP errors module (`httpErrors.js`)
+  - Responsible for mapping application error codes to HTTP status codes and response bodies
+  - Uses an `errorsMapper` object keyed by error code, each value a function returning `{ status, body }`
+  - Includes a `defaultError` (500 Internal Server Error) for unmapped errors
+  - Exports an Express error-handler middleware (4-parameter function: `err, req, res, next`)
+- Express error-handling middleware
+  - Registered via `app.use(errorHandler)` after other routes
+  - Express identifies it as an error handler because it has exactly 4 parameters
+  - Calls `next` only when the error is unrecognized, delegating to the default Express handler
+  - Removes the need to repeat `try/catch` or `.catch()` in every route handler
+- Internal vs. external representation
+  - Application errors must never leak HTTP-specific fields (e.g., status codes)
+  - HTTP response bodies must not expose raw internal error objects
+  - Keeping them separate allows changing internal implementation without breaking the published API contract
+  - "You cannot break the API" once it is published and clients depend on it
+- Problem JSON (RFC 7807)
+  - Students must map their HTTP error bodies to the Problem JSON format in their assignment
+  - The example app returns only a `message` field; the assignment requires the full standard format
+- Practical notes for the assignment
+  - Add `invalid_user` error to the errors module (missing from the sample app)
+  - Use `invalid_parameter` as a generic error for missing/invalid required arguments, passing the parameter name
+  - Always add a new entry to `errorsMapper` whenever a new application error is created
+
+---
+**Resources**
+
+- [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261104_192045UTC-Meeting%20Recording.mp4)
+- [Code repository (code after class)](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/b8b3f74)
+- [Code repository (fully functional app)](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/ce8accc)
+
+---
+
+# Lesson 18 - Express Router and module refactoring
+
+_09-11-2026 (E.1.08)_
+
+**Summary**
+
+- Reviewed changes committed after the previous class: added add, delete, and partition methods to the shopping list; implemented remaining HTTP methods in the services and client layers.
+- Introduced Express `Router` as a way to modularise route registration, avoiding the need to pass the Express `app` instance to every web API module.
+- Refactored `ShoppingListWebApi` and `UsersWebApi` to each create and return their own `Router` instead of receiving `app` as a dependency.
+- Refactored the server to import each router and register it under a versioned prefix (`/api/v1`).
+- Moved `tokenValidator` out of the closure inside `UsersWebApi` and exported it so other modules (e.g. `ShoppingListWebApi`) can import it directly.
+- Refactored `HttpErrors` module to follow the same initialisation pattern: it now exports a function that receives `app` and registers the error handler globally.
+- Explained the role of the `express.json()` middleware: parses `application/json` request bodies (only relevant for `PUT` and `POST`) and places the result on `request.body`.
+- Discussed where to register global vs. route-specific middleware, noting that `express.json()` will eventually move out of the server once a non-JSON website section is added.
+- Verified the refactored application works end-to-end: listing, creating, and retrieving shopping lists via the updated API paths.
+
+**Topics Covered**
+
+- Express `Router` object: concept of a "mini-application" for grouping routes and middleware
+- Why creating multiple Express `app` instances is problematic and how `Router` solves it
+- Versioned API path prefixing: `/api/v1` registered in the server via `app.use`
+- Module initialisation pattern: each web API module exports a function that returns a `Router`
+- Exporting `tokenValidator` from `UsersWebApi` for reuse across other web API modules
+- `express.json()` middleware: purpose, behaviour, and scope (global vs. per-router)
+- Server responsibilities: create modules, wire dependencies, register routers, start listening
+- Separation of concerns: each module owns its own route definitions and required middleware
+- Guard pattern for uninitialised module dependencies: `let userServices = null` with a runtime throw if not initialised before use
+
+---
+**Resources**
+
+- [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261109_214802UTC-Meeting%20Recording.mp4)
+- [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/2e06963)
 
 ---
