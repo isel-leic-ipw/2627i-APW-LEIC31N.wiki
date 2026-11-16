@@ -14,6 +14,7 @@
 - [Lesson 16 - Practical class: support for Assignment 2](#lesson-16---practical-class-support-for-assignment-2)
 - [Lesson 17 - Error handling: application errors and HTTP errors](#lesson-17---error-handling-application-errors-and-http-errors)
 - [Lesson 18 - Express Router and module refactoring](#lesson-18---express-router-and-module-refactoring)
+- [Lesson 19 - HTML and CSS fundamentals](#lesson-19---html-and-css-fundamentals)
 
 # Lesson 01 - Presentation
 
@@ -718,5 +719,67 @@ _09-11-2026 (E.1.08)_
 
 - [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261109_214802UTC-Meeting%20Recording.mp4)
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/2e06963)
+
+---
+
+# Lesson 19 - HTML and CSS fundamentals
+
+_11-11-2026 (E.1.08; G.0.18 LS4)_
+
+**Summary**
+
+- Covered the fundamentals of HTML as a format for web resource representation in browsers.
+- Introduced HTML document structure, elements, tags, and attributes.
+- Explained semantic HTML and the importance of meaning over visual presentation.
+- Introduced CSS as a separate language for styling, distinct from HTML structure.
+- Demonstrated CSS selectors, properties, and the cascading mechanism.
+- Announced the next phase of the course project: building an HTML/CSS web interface for the existing Web API.
+
+**Topics Covered**
+
+- Web architecture recap: resource identification, HTTP interaction, and resource formats
+- HTML as a format: Hypertext Markup Language, origin, and role in browsers
+- HTML document structure:
+  - `<!DOCTYPE html>` declaration
+  - Root `<html>` element
+  - `<head>` for metadata vs. `<body>` for visible content
+- Elements, tags, and attributes:
+  - Opening and closing tags
+  - Attributes as name/value pairs inside opening tags
+  - Self-closing elements: `<img>`, `<br>`, `<hr>`
+- Key HTML elements:
+  - Headings `<h1>` to `<h6>`
+  - Paragraphs `<p>`
+  - Hyperlinks `<a>` with `href` attribute (anchor, HTTP GET on click)
+  - Images `<img>` with `src` attribute (triggers an additional HTTP GET)
+- Semantic HTML elements for page structure:
+  - `<header>`, `<footer>`, `<nav>`, `<section>`, `<article>`, `<aside>`
+  - Semantics enable browsers to adapt layout per device (responsive behaviour)
+- `<div>` vs. `<span>`:
+  - Both carry no semantic meaning, used only for grouping and styling
+  - `<div>` is a block-level element; `<span>` is an inline element
+  - Block elements occupy the full available width; inline elements coexist side by side
+- When to use `article`, `section`, or `div`:
+  - `article`: independent, self-contained content distributable on its own
+  - `section`: thematic grouping that contributes to document structure
+  - `div`: grouping purely for styling purposes, no structural meaning
+- CSS introduction:
+  - Cascading Style Sheets: separate language for presentation
+  - HTML has ~103 to 115 elements; CSS has ~700 properties (1000+ including vendor prefixes and obsolete ones)
+  - CSS rule structure: selector + declaration block (`property: value` pairs)
+  - Type selector (e.g. `p`), class selector (e.g. `.important`), universal selector (`*`)
+  - The `class` attribute links HTML elements to CSS rules; elements can belong to multiple classes
+  - Cascading rules: conflicting properties resolve by specificity, then by order (last wins)
+- Linking stylesheets:
+  - Inline via `<style>` in `<head>`
+  - External via `<link rel="stylesheet" href="styles.css">` for reuse across pages
+- CSS Zen Garden demo: same HTML, radically different appearance with different stylesheets
+- Project next steps: build an HTML/CSS website consuming the existing Web API
+
+---
+**Resources**
+
+- [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261111_190211UTC-Meeting%20Recording.mp4)
+- [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/103f9cb)
 
 ---
