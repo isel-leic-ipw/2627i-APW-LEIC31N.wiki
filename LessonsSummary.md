@@ -15,6 +15,7 @@
 - [Lesson 17 - Error handling: application errors and HTTP errors](#lesson-17---error-handling-application-errors-and-http-errors)
 - [Lesson 18 - Express Router and module refactoring](#lesson-18---express-router-and-module-refactoring)
 - [Lesson 19 - HTML and CSS fundamentals](#lesson-19---html-and-css-fundamentals)
+- [Lesson 20 - CSS selectors, values and Bootstrap](#lesson-20---css-selectors-values-and-bootstrap)
 
 # Lesson 01 - Presentation
 
@@ -781,5 +782,51 @@ _11-11-2026 (E.1.08; G.0.18 LS4)_
 
 - [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261111_190211UTC-Meeting%20Recording.mp4)
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/103f9cb)
+
+---
+
+# Lesson 20 - CSS selectors, values and Bootstrap
+
+_16-11-2026 (E.1.08)_
+
+**Summary**
+
+- Continued from the previous lesson on CSS fundamentals.
+- Reviewed CSS selectors: type, class, ID, attribute, pseudo-classes, and combinators.
+- Demonstrated CSS color models (hex, RGB, HSL) and dimension units (absolute and relative).
+- Introduced CSS frameworks, focusing on Bootstrap: components, grid system, breakpoints, containers, and responsive design.
+- Showed a live example of the Shopping List app using Bootstrap components.
+
+**Topics Covered**
+
+- CSS stylesheet linking via the `<link>` element and the `rel` attribute
+- Approximately 700 to 750 official CSS properties
+- CSS rule structure: selectors, properties, and values
+- Color definition methods: named keywords, hexadecimal (3 bytes: R, G, B), `rgb()`, `hsl()`, and `rgba()` for opacity
+- Dimension units: absolute (`px`, `cm`, `in`) and relative (`%`)
+- Type selectors: apply rules to all elements of a given tag
+- Class selectors (`.classname`): apply rules to all elements sharing a `class` attribute value
+- ID selectors (`#idname`): apply rules to a single unique element per page
+- Attribute selectors: `[attr]`, `[attr=value]`, `[attr^=value]` (starts with), `[attr$=value]` (ends with), `[attr*=value]` (contains)
+- Combinator selectors: descendant (space), child (`>`), general sibling (`~`), adjacent sibling (`+`)
+- Pseudo-classes: `:hover`, `:active`, `:focus`, `:checked`, `:nth-child(odd/even)`, `:first-child`, `:last-child`
+- Zebra striping tables and lists using `:nth-child(odd)` and `:nth-child(even)`
+- CSS frameworks overview: Bootstrap (originated at Twitter) and Material Design (Google)
+- Responsive design: adapting layout to any screen size using a single codebase
+- Viewport meta tag: `<meta name="viewport" content="width=device-width, initial-scale=1.0">`
+- Bootstrap grid system: 12-column grid, `container`, `row`, and `col-*` classes
+- Bootstrap breakpoints: xs (<576px), sm (≥576px), md (≥768px), lg (≥992px), xl (≥1200px), xxl (≥1400px)
+- Media queries: conditional CSS per breakpoint using `min-width` or `max-width`
+- Mobile-first principle: style for the smallest breakpoint first, then layer up
+- Bootstrap components demonstrated: navbar, alerts, cards, accordion, carousel, badges, toasts, spinners, list groups
+- Including Bootstrap via a `<link>` to the CSS and the bundle `<script>` (JS)
+- Shopping List app walkthrough: 3-row layout (nav, main, footer), Bootstrap navbar, alert, card, and list-group components
+- Students may use Bootstrap in the project; CSS design is not assessed, only functionality
+
+---
+**Resources**
+
+- [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261116_211213-Meeting%20Recording.mp4)
+- [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/bbf7be4)
 
 ---
