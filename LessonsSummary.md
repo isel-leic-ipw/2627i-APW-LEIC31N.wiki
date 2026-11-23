@@ -16,6 +16,7 @@
 - [Lesson 18 - Express Router and module refactoring](#lesson-18---express-router-and-module-refactoring)
 - [Lesson 19 - HTML and CSS fundamentals](#lesson-19---html-and-css-fundamentals)
 - [Lesson 20 - CSS selectors, values and Bootstrap](#lesson-20---css-selectors-values-and-bootstrap)
+- [Lesson 21 - Serving HTML with Express: static files and template engines](#lesson-21---serving-html-with-express-static-files-and-template-engines)
 
 # Lesson 01 - Presentation
 
@@ -828,5 +829,41 @@ _16-11-2026 (E.1.08)_
 
 - [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261116_211213-Meeting%20Recording.mp4)
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/bbf7be4)
+
+---
+
+# Lesson 21 - Serving HTML with Express: static files and template engines
+
+_18-11-2026 (E.1.08; G.0.18 LS4)_
+
+**Summary**
+
+- Covered the difference between file system URIs and HTTP URIs, and why a web server is needed to serve resources over HTTP.
+- Built a basic Express HTTP server step by step, serving static HTML and CSS files.
+- Introduced the `express.static` middleware for serving static assets from a directory.
+- Introduced the concept of template engines, specifically Handlebars, for generating dynamic HTML content.
+
+**Topics Covered**
+
+- URI schemes: `file://` vs. `http://`, and what each implies about resource location and access
+- Role of the HTTP server in returning resources to the browser
+- Express as a framework for implementing an HTTP server, not a server itself
+- Setting up a basic Express server with pnpm, nodemon, and a `package.json` start script
+- How browsers make multiple requests per page load (e.g. the Google homepage triggers 57+ requests)
+- `Content-Type` header: how Express sets it, and why it matters (e.g. `text/html`, `text/css`, `application/octet-stream`)
+- Reading file contents with `readFile` from `fs/promises` and returning them in HTTP responses
+- Decoupling URI paths from file system paths: the client never needs to know where files reside on the server
+- `express.static` middleware: serves files from a designated directory (e.g. `public/`), mapping file extensions to MIME types using the `mime` package
+- Limitations of static content: CSS can be static, but HTML often needs to be generated dynamically
+- Template engines (view engines): merge a template with a data model to produce the final HTML output
+- Handlebars: double-curly-brace syntax (`{{ }}`), evolved from Mustache
+- Handlebars built-in helpers: `{{#each}}` for iterating over arrays, `{{this}}` to reference the current element
+- Other template engines available for Node.js: Pug, EJS, Mustache, among others
+
+---
+**Resources**
+
+- [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261118_195806UTC-Meeting%20Recording.mp4)
+- [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/5ba9419)
 
 ---
