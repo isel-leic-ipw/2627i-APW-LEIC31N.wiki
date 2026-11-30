@@ -16,15 +16,15 @@
 
 ---
 
-## [Assignment 3]()
+## [Assignment 3](APW_IP-2627-1-A3)
 
-- **Due date**: TBD.
+- **Due date**: 19/12/2026-23h59.
 
 ---
 
-## [Assignment 4](IPW_IP-2223-1-A4)
+## [Assignment 4](APW_IP-2627-1-A4)
 
-- **Due date**: TBD.
+- **Due date**: 11/01/2027-23h59.
 
 ---
 

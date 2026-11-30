@@ -17,6 +17,7 @@
 - [Lesson 19 - HTML and CSS fundamentals](#lesson-19---html-and-css-fundamentals)
 - [Lesson 20 - CSS selectors, values and Bootstrap](#lesson-20---css-selectors-values-and-bootstrap)
 - [Lesson 21 - Serving HTML with Express: static files and template engines](#lesson-21---serving-html-with-express-static-files-and-template-engines)
+- [Lesson 22 - Template engines with Handlebars and HTML forms](#lesson-22---template-engines-with-handlebars-and-html-forms)
 
 # Lesson 01 - Presentation
 
@@ -865,5 +866,49 @@ _18-11-2026 (E.1.08; G.0.18 LS4)_
 
 - [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261118_195806UTC-Meeting%20Recording.mp4)
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/5ba9419)
+
+---
+
+# Lesson 22 - Template engines with Handlebars and HTML forms
+
+_23-11-2026 (E.1.08)_
+
+**Summary**
+
+- Lesson 22 covered template/view engines in Node.js with Express, using Handlebars (via the hbs module)
+- Demonstrated how to use Handlebars directly (compile, execute with data object) before integrating with Express
+- Configured Express view engine (app.set('view engine', 'hbs')) and views directory
+- Refactored the Shopping List app to separate web API routes from website routes
+- Introduced HTML forms: elements, attributes (action, method), input types, and form submission encoding
+
+**Topics Covered**
+
+- Middleware recap: express.static and express.json as middleware generator functions, not middlewares directly
+- Template/view engines: purpose, concept, and how they work (template + data = rendered text)
+- Handlebars basics:
+  - compile() to produce a reusable template function
+  - Mustache syntax {{property}} for dynamic content
+  - Built-in helpers: {{#if}}, {{#unless}}, {{#each}}
+  - Custom helpers via Handlebars.registerHelper(name, fn)
+- hbs module as the Express adapter for Handlebars
+- Express view engine configuration: app.set('view engine', 'hbs') and app.set('views', path)
+- response.render(viewName, dataObject) to render and send a view
+- Separation of web API routes (/api) from website routes (/site) in the Shopping List app
+- User middleware to inject a hardcoded user_id into requests (placeholder for future authentication)
+- HTML forms:
+  - `<form action="..." method="POST|GET">`
+  - Input types: text, password, date, color, email, file, submit
+  - `<textarea>` and `<select>` (with multiple attribute)
+  - Only elements with a name attribute are submitted
+  - Encoding format: application/x-www-form-urlencoded (name=value pairs joined by &)
+  - GET sends form data in the query string; POST sends it in the body
+- express.urlencoded() middleware to parse form-encoded bodies into req.body
+- HTML forms only support GET and POST; PUT and DELETE require client-side script (covered in a later phase)
+
+---
+**Resources**
+
+- [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261123_211037UTC-Meeting%20Recording.mp4)
+- [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/fffa0cc)
 
 ---
