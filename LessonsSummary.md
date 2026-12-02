@@ -18,6 +18,7 @@
 - [Lesson 20 - CSS selectors, values and Bootstrap](#lesson-20---css-selectors-values-and-bootstrap)
 - [Lesson 21 - Serving HTML with Express: static files and template engines](#lesson-21---serving-html-with-express-static-files-and-template-engines)
 - [Lesson 22 - Template engines with Handlebars and HTML forms](#lesson-22---template-engines-with-handlebars-and-html-forms)
+- [Lesson 24 - Website routes, HTML forms and the POST/Redirect/GET pattern](#lesson-24---website-routes-html-forms-and-the-postredirectget-pattern)
 
 # Lesson 01 - Presentation
 
@@ -910,5 +911,55 @@ _23-11-2026 (E.1.08)_
 
 - [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261123_211037UTC-Meeting%20Recording.mp4)
 - [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/fffa0cc)
+
+---
+
+# Lesson 24 - Website routes, HTML forms and the POST/Redirect/GET pattern
+
+_30-11-2026 (remote)_
+
+**Summary**
+
+- Reviewed the assignment Part 3 requirements: building a web interface (HTML/CSS) for the existing Web API
+- Explained the difference between Web API routes and website routes, including the need for extra "form" resources in the website
+- Demonstrated how HTML forms only support GET and POST, requiring PUT/DELETE operations to be mapped to POST
+- Built list CRUD views and routes: ListView, ListCreate, ListEdit, ListDelete
+- Introduced the POST/Redirect/GET pattern to prevent duplicate form submissions
+- Explained HTTP redirect responses (301 vs 302) and the Location header
+
+**Topics Covered**
+
+- Assignment Part 3 overview: creating a browser-facing web interface on top of the existing Web API
+- HTML form limitations: only GET and POST methods supported
+  - All PUT and DELETE operations must be converted to POST in the website layer
+- Website vs Web API route differences
+  - Extra resources needed in the website (e.g., list/creator, list/:id/editor, list/:id/deleter) to serve HTML forms
+- CRUD views for lists
+  - ListView: shows list name and description
+  - ListCreate: form to create a new list (no pre-filled fields)
+  - ListEdit: form to edit a list (fields pre-filled with existing data, includes list ID in URI)
+  - ListDelete: intermediate confirmation view before deletion
+- HTTP redirect mechanics
+  - Status code 3xx series: client must take additional action
+  - 301 Moved Permanently vs 302 Found (temporary redirect)
+  - Location response header carries the URI the client should request next
+  - Express res.redirect() defaults to 302; pass status code as first argument to override
+- POST/Redirect/GET pattern
+  - Prevents duplicate form submissions on browser refresh
+  - After a POST, server responds with a redirect; browser follows with a GET
+  - Refresh then repeats the GET, which is idempotent and safe
+- Navigability in web applications: using anchor tags and buttons to link between views (back to lists, edit, delete)
+- Destructuring in JavaScript: const { name, description } = req.body vs explicit property access
+- Practical note: Bootstrap or other CSS frameworks are optional and do not affect grading; code quality is what is evaluated
+
+---
+**Resources**
+
+- [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261130_212021-Meeting%20Recording.mp4)
+- [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/251570c)
+- [Gemini session](https://share.gemini.google/7ZEK5CwuDyTh)
+
+
+
 
 ---
