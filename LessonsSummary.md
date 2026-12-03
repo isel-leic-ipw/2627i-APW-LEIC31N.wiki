@@ -19,6 +19,7 @@
 - [Lesson 21 - Serving HTML with Express: static files and template engines](#lesson-21---serving-html-with-express-static-files-and-template-engines)
 - [Lesson 22 - Template engines with Handlebars and HTML forms](#lesson-22---template-engines-with-handlebars-and-html-forms)
 - [Lesson 24 - Website routes, HTML forms and the POST/Redirect/GET pattern](#lesson-24---website-routes-html-forms-and-the-postredirectget-pattern)
+- [Lesson 25 - HTML file uploads, REST origins and HTTP cookies](#lesson-25---html-file-uploads-rest-origins-and-http-cookies)
 
 # Lesson 01 - Presentation
 
@@ -961,5 +962,88 @@ _30-11-2026 (remote)_
 
 
 
+
+---
+
+# Lesson 25 - HTML file uploads, REST origins and HTTP cookies
+
+_02-12-2026 (E.1.08; G.0.18 LS4)_
+
+**Summary**
+
+- Reviewed HTML forms: limitations, supported methods (GET and POST only), encoding types, and file upload behavior
+- Introduced the REST architectural style: historical context, Roy Fielding's 2000 dissertation, and why it took years to be adopted
+- Covered HTTP cookies in depth: purpose, format, attributes, cross-site cookie concerns, and Express.js integration
+- Briefly introduced Elasticsearch as the database for the second part of the course project
+
+**Topics Covered**
+
+**HTML Forms Review**
+
+- Forms only support GET and POST methods
+- Form elements: input, textarea, select
+- GET submissions send data in the query string; POST sends data in the body
+- Default encoding type: application/x-www-form-urlencoded
+- File upload requires input type="file", forces POST method and multipart/form-data encoding
+- multipart/form-data uses a boundary marker to separate each part (text fields, files)
+- Each file part includes: Content-Disposition, filename, Content-Type, and raw binary data
+
+**REST and HTTP History**
+
+- Roy Fielding co-authored the HTTP/1.1 specification (RFC 2068 in 1997, RFC 2616 in 1999) and wrote his dissertation in 2000
+- Dissertation title: "Architectural Styles and the Design of Network-based Software Architectures"
+- REST formally defined in 2000, but widely adopted only around 2006 to 2009 (Twitter, Facebook era)
+- Before REST adoption: only GET and POST were used; PUT and DELETE were ignored
+- RPC and CORBA were alternative architectural styles, but did not scale to web proportions
+- REST properties align naturally with HTTP, enabling planetary-scale applications
+
+**HTTP Cookies**
+
+- HTTP is stateless by design, to avoid resource costs at massive scale
+- Cookies are the mechanism HTTP provides for applications to maintain state
+- Server sends the Set-Cookie header in a response; the client stores it and returns it via the Cookie header on subsequent requests
+- Cookie format: name=value; name2=value2 (semicolon-separated pairs)
+- Set-Cookie is only valid in responses, not requests
+- Cookie attributes:
+  - Expires / Max-Age: validity period; without these, the cookie is a session cookie (lives in memory only)
+  - Domain: which domain the cookie is valid for
+  - Path: which path subtree the cookie applies to
+  - Secure: only sent over HTTPS
+  - HttpOnly: not accessible via client-side JavaScript
+  - SameSite: controls cross-site sending (Strict, Lax, None)
+- Cross-site cookies enable user tracking across domains, which is why EU legislation requires explicit consent
+- Essential (same-domain) cookies do not raise privacy concerns
+
+**Cookies in Express.js**
+
+- Express has no built-in cookie parsing; requires the cookie-parser third-party middleware
+- cookie-parser populates request.cookies as a key-value object
+- response.cookie(name, value, options) generates the Set-Cookie header
+- Options mirror cookie attributes: domain, path, expires, httpOnly, secure, sameSite
+- For the project: use session cookies (no expiry), handle login and session maintenance manually
+- The cookie-session module is also available but direct cookie handling is preferred for learning
+
+**Project Guidance (Part 2)**
+
+- Authentication: replace the Authorization header with the Cookie header; middleware checks for either
+- Cookie value can carry the session token; the server must validate expiry server-side
+- Sliding window expiry: refresh a timestamp on each request to implement an inactivity timeout
+- Redirect behavior on expired session: use 302 Found with Location pointing to the login page
+  - 302: browsers in practice repeat the request as GET, whatever the original method
+  - 307: repeats the same HTTP method on redirect
+- Database: Elasticsearch (document-based, not relational)
+  - Stores JSON documents inside named indices
+  - Full REST/HTTP interface: PUT /index to create, POST /index/_doc to add a document, GET /index/_doc/id to retrieve, DELETE /index/_doc/id to delete
+  - Node.js client modules for Elasticsearch are forbidden; students must use HTTP directly
+  - A Docker image will be provided to avoid local installation
+
+---
+**Resources**
+
+- [Recording](https://iselpt-my.sharepoint.com/personal/lfalcao_cc_isel_pt/_layouts/15/stream.aspx?id=%2Fpersonal%2Flfalcao_cc_isel_pt%2FDocuments%2FISEL%2FDisciplinas%2FVideos%2F2026-2027i%20-%20APW-LEIC31N%2FAPW%20-%20LEIC31N-20261202_191514UTC-Meeting%20Recording.mp4)
+- [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/7f8c446) (labs: cookies and Elasticsearch)
+- [Gemini session: Understanding REST API](https://share.gemini.google/wmfkjrFafD3m)
+- [Gemini session: Essential HTML Forms](https://share.gemini.google/cGVy3U41kBWc)
+- [Gemini session: Understanding HTTP Cookies](https://share.gemini.google/HIxrpXSsD6lk)
 
 ---
