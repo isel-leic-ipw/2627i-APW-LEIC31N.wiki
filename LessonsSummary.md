@@ -20,6 +20,7 @@
 - [Lesson 22 - Template engines with Handlebars and HTML forms](#lesson-22---template-engines-with-handlebars-and-html-forms)
 - [Lesson 24 - Website routes, HTML forms and the POST/Redirect/GET pattern](#lesson-24---website-routes-html-forms-and-the-postredirectget-pattern)
 - [Lesson 25 - HTML file uploads, REST origins and HTTP cookies](#lesson-25---html-file-uploads-rest-origins-and-http-cookies)
+- [Lesson 26 - Assignment 2 evaluation and Assignment 3 status](#lesson-26---assignment-2-evaluation-and-assignment-3-status)
 
 # Lesson 01 - Presentation
 
@@ -1045,5 +1046,22 @@ _02-12-2026 (E.1.08; G.0.18 LS4)_
 - [Gemini session: Understanding REST API](https://share.gemini.google/wmfkjrFafD3m)
 - [Gemini session: Essential HTML Forms](https://share.gemini.google/cGVy3U41kBWc)
 - [Gemini session: Understanding HTTP Cookies](https://share.gemini.google/HIxrpXSsD6lk)
+
+---
+
+# Lesson 26 - Assignment 2 evaluation and Assignment 3 status
+
+_07-12-2026 (E.1.08)_
+
+**Summary**
+
+- Lesson dedicated to the assessment of the course project
+- Verification and evaluation of the second practical assignment delivery
+- Status check of the third practical assignment
+
+**Topics Covered**
+
+- Assignment 2: verification and evaluation of each group's delivery
+- Assignment 3: review of each group's progress
 
 ---
