@@ -21,6 +21,7 @@
 - [Lesson 24 - Website routes, HTML forms and the POST/Redirect/GET pattern](#lesson-24---website-routes-html-forms-and-the-postredirectget-pattern)
 - [Lesson 25 - HTML file uploads, REST origins and HTTP cookies](#lesson-25---html-file-uploads-rest-origins-and-http-cookies)
 - [Lesson 26 - Assignment 2 evaluation and Assignment 3 status](#lesson-26---assignment-2-evaluation-and-assignment-3-status)
+- [Lesson 27 - Client-side JavaScript: the DOM and browser events](#lesson-27---client-side-javascript-the-dom-and-browser-events)
 
 # Lesson 01 - Presentation
 
@@ -1063,5 +1064,44 @@ _07-12-2026 (E.1.08)_
 
 - Assignment 2: verification and evaluation of each group's delivery
 - Assignment 3: review of each group's progress
+
+---
+
+# Lesson 27 - Client-side JavaScript: the DOM and browser events
+
+_09-12-2026 (E.1.08; G.0.18 LS4)_
+
+**Summary**
+
+- Introduced client-side JavaScript: how to embed and run scripts in HTML pages
+- Explained the difference between server-side rendering (previous lessons) and client-side scripting
+- Covered the Document Object Model (DOM): structure, navigation, and manipulation
+- Demonstrated event-driven programming in the browser using addEventListener
+- Showed how to dynamically alter page content using innerHTML and className
+- Previewed next steps: using fetch on the client side to make PUT and DELETE HTTP requests
+- Briefly introduced the concept of Single Page Applications (SPAs) and client-side frameworks (React, Angular)
+
+**Topics Covered**
+
+- Two-phase project recap: REST API (phase 1) vs. server-rendered website (phase 2)
+- Placing JavaScript in HTML: inline `<script>` tags vs. external src attribute
+- Client-side vs. server-side execution context: Node globals vs. browser globals
+- The window object as the global object in the browser
+- The DOM: HTML parsed into a live graph of objects, following a standard specification
+- document.querySelector with CSS selectors (ID selector #id, class selector .class)
+- Event-driven model: registering handlers with addEventListener, no blocking code
+- The DOMContentLoaded event: preferred over placing `<script>` at the bottom of `<body>`
+- Manipulating elements: innerHTML, className (not class, which is a reserved keyword)
+- Dynamic content generation: adding nodes programmatically vs. setting innerHTML
+- fetch available in both Node and the browser for HTTP requests
+- SPA architecture: single HTML load, all UI updates via client-side script
+- Virtual DOM concept in React: diffing to update only changed nodes
+- Frameworks overview: React (Meta), Angular (Google) as abstractions over the browser API
+
+---
+**Resources**
+
+- [Code repository](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/commit/b467663)
+- [Gemini session](https://share.gemini.google/KsEwlinHas2d)
 
 ---
